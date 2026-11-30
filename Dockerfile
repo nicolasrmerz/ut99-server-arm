@@ -3,7 +3,9 @@ FROM debian:13-slim
 # Original Server v436
 ADD files/ut-server-linux-436.tar.gz /
 # Update to 469e
-ADD files/Patches/OldUnreal-UTPatch469e-Linux-x86.tar.bz2 /ut-server/
+ADD files/Patches/OldUnreal-UTPatch469e-Linux-arm64.tar.bz2 /ut-server/
+# Move ARM files from SystemARM64 to System
+RUN mv /ut-server/SystemARM64/* /ut-server/System/
 # Fix for broken maps from the original file
 ADD files/Patches/BrokenMapsFix.tar.gz /ut-server/
 # Add the bonus packs
@@ -25,9 +27,8 @@ ADD files/Scripts/ /
 ENV UT_SERVERURL="CTF-Face?game=BotPack.CTFGame?mutator=BotPack.InstaGibDM,MVES.MapVote,FlagAnnouncementsV2.FlagAnnouncements"
 
 # Prepare the system
-RUN dpkg --add-architecture i386 \
-    && apt update \
-    && apt install -y nano curl wget python3 jq libx11-6:i386 \
+RUN apt update \
+    && apt install -y nano curl wget python3 jq \
     && rm -rf /var/lib/apt/lists/*
 
 # Create a link of this file to the missing file
