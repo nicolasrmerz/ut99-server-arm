@@ -5,7 +5,7 @@ ADD files/ut-server-linux-436.tar.gz /
 # Update to 469e
 ADD files/Patches/OldUnreal-UTPatch469e-Linux-arm64.tar.bz2 /ut-server/
 # Move ARM files from SystemARM64 to System
-RUN mv /ut-server/SystemARM64/* /ut-server/System/ && rm /ut-server/SystemARM64
+RUN mv /ut-server/SystemARM64/* /ut-server/System/ && rmdir /ut-server/SystemARM64
 # Fix for broken maps from the original file
 ADD files/Patches/BrokenMapsFix.tar.gz /ut-server/
 # Add the bonus packs
